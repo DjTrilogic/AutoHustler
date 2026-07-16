@@ -1,6 +1,6 @@
 # AutoHustler
 
-ExileApi2 plugin for Path of Exile 2 trade searches: fetch listings, whisper sellers, highlight the matching item in their hideout shop, and optionally Ctrl+Click to buy. A **Bot** tab can automate multiple buys with human-like delays.
+ExileApi2 plugin for Path of Exile 2 trade searches: fetch listings, **Travel to hideout**, highlight the matching item in their hideout shop, and optionally Ctrl+Click to buy. A **Bot** tab can automate multiple buys with human-like delays.
 
 It does **not** accept player-to-player trade windows.
 
@@ -9,8 +9,8 @@ It does **not** accept player-to-player trade windows.
 1. **ExileApi2** — plugin loads under `Plugins/Source/AutoHustler` (or your compiled plugins folder).
 2. **Exiled Exchange 2 (EE2) must be running** — and logged in to pathofexile.com in EE2’s built-in browser.
    - AutoHustler talks to the trade API through EE2’s local proxy (`http://127.0.0.1:{port}/proxy/...`), which injects your session cookies.
-   - If EE2 is closed, search / fetch / whisper will fail (unless you switch to the cookie fallback in Settings).
-3. **In-game** for whispers and shop matching — hideout travel tokens expire quickly (~5 minutes).
+   - If EE2 is closed, search / fetch / Travel to hideout will fail (unless you switch to the cookie fallback in Settings).
+3. **In-game** for hideout travel and shop matching — hideout tokens expire quickly (~5 minutes).
 
 ### Optional fallback auth
 
@@ -29,17 +29,17 @@ dotnet build AutoHustler.csproj
 1. Start **Exiled Exchange 2** and log in.
 2. Start PoE2 + ExileApi2; enable **AutoHustler**.
 3. Open the plugin UI → **Trades** tab → add named trade search URLs.
-4. **Control** tab → pick a trade from the dropdown → **Detect EE2** (optional) → **Fetch + whisper**.
-5. Travel to the seller’s hideout when prompted; the matching shop item should highlight.
+4. **Control** tab → pick a trade from the dropdown → **Detect EE2** (optional) → **Fetch + Travel to hideout**.
+5. Arrive at the seller’s hideout; the matching shop item should highlight.
 6. Optional: enable auto Ctrl+Click, or use the **Bot** tab to buy N items with randomized timings.
 
 ## Tabs
 
 | Tab | Purpose |
 |-----|---------|
-| **Control** | Select active trade, fetch/whisper, status |
+| **Control** | Select active trade, fetch / Travel to hideout, status |
 | **Trades** | Save / edit / delete named trade URLs |
-| **Listings** | Cached fetch results; whisper a specific row |
+| **Listings** | Cached fetch results; Travel to hideout on a specific row |
 | **Bot** | Automate up to N buys (delays, mouse path, stop policies) |
 | **Log** | Colored plugin log |
 | **Settings** | Proxy, hotkeys, highlight, fetch count (Bot options stay on **Bot**) |
@@ -56,7 +56,7 @@ If zero or two+ items match → no highlight and no click (fail-safe).
 
 ## Bot notes
 
-- Works from a **cached fetch** (≤10 listings); does **not** re-fetch every whisper.
+- Works from a **cached fetch** (≤10 listings); does **not** re-fetch every Travel to hideout.
 - Refetches when the list is exhausted and/or when the cache is older than **Refetch after minutes** (default 4), with a minimum gap between refetches.
 - Shop Ctrl+Click only — **no** final trade accept automation.
 
@@ -64,7 +64,7 @@ If zero or two+ items match → no highlight and no click (fail-safe).
 
 | Symptom | Check |
 |---------|--------|
-| Fetch / whisper fails | Is **Exiled Exchange 2** open and logged in? Try **Detect EE2**. |
+| Fetch / Travel to hideout fails | Is **Exiled Exchange 2** open and logged in? Try **Detect EE2**. |
 | Wrong / no proxy port | Set **EE2 proxy port** manually (0 = auto-detect). |
-| Whisper 403 / token errors | Be in-game; tokens expire; fetch again for fresh listings. |
+| Travel 403 / token errors | Be in-game; tokens expire; fetch again for fresh listings. |
 | No highlight | Shop closed, item sold, or ambiguous match — see Match status on Control. |

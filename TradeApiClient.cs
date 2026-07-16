@@ -322,7 +322,7 @@ public sealed class TradeApiClient : IDisposable
                 .ConfigureAwait(false);
             if (directError == null)
             {
-                _transportDetail += " + direct whisper";
+                _transportDetail += " + direct travel";
                 return null;
             }
 
@@ -406,7 +406,7 @@ public sealed class TradeApiClient : IDisposable
             return error;
 
         return $"{error}. Common causes: character not online in-game; hideout_token expired (~5 min); " +
-               "or whisper needs a full browser session (paste Session Cookie under Fallbacks and retry).";
+               "or Travel to hideout needs a full browser session (paste Session Cookie under Fallbacks and retry).";
     }
 
     private static bool IsValidJsonObject(string json, out string error)

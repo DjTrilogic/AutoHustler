@@ -107,7 +107,7 @@ public partial class AutoHustler : BaseSettingsPlugin<AutoHustlerSettings>
     {
         ImGui.TextWrapped(
             "Hideout shops use PurchaseWindow — items are highlighted there after travel. " +
-            "Pick a saved trade, Fetch once, then Whisper next through the cached list.");
+            "Pick a saved trade, Fetch once, then Travel to hideout through the cached list.");
 
         DrawTradeSelector("control");
 
@@ -137,11 +137,11 @@ public partial class AutoHustler : BaseSettingsPlugin<AutoHustlerSettings>
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("Fetch + whisper##ah") && !_busy && !_botRunning)
+        if (ImGui.Button("Fetch + Travel to hideout##ah") && !_busy && !_botRunning)
             _ = FetchAndWhisperFirstAsync();
 
         ImGui.SameLine();
-        if (ImGui.Button("Whisper next##ah") && !_busy && !_botRunning)
+        if (ImGui.Button("Travel to hideout (next)##ah") && !_busy && !_botRunning)
             _ = WhisperNextAsync();
 
         ImGui.SameLine();
@@ -171,7 +171,7 @@ public partial class AutoHustler : BaseSettingsPlugin<AutoHustlerSettings>
     {
         if (_listings.Count == 0)
         {
-            ImGui.TextDisabled("No listings yet. Use Fetch + whisper.");
+            ImGui.TextDisabled("No listings yet. Use Fetch + Travel to hideout.");
             return;
         }
 
@@ -184,7 +184,7 @@ public partial class AutoHustler : BaseSettingsPlugin<AutoHustlerSettings>
             ImGui.TableSetupColumn("Price", ImGuiTableColumnFlags.WidthFixed, 90);
             ImGui.TableSetupColumn("Seller");
             ImGui.TableSetupColumn("Cell", ImGuiTableColumnFlags.WidthFixed, 50);
-            ImGui.TableSetupColumn("Status", ImGuiTableColumnFlags.WidthFixed, 90);
+            ImGui.TableSetupColumn("Status", ImGuiTableColumnFlags.WidthFixed, 100);
             ImGui.TableSetupColumn("Go", ImGuiTableColumnFlags.WidthFixed, 44);
             ImGui.TableHeadersRow();
 
@@ -215,7 +215,7 @@ public partial class AutoHustler : BaseSettingsPlugin<AutoHustlerSettings>
                 DrawStatusCell(listing);
 
                 ImGui.TableNextColumn();
-                if (ImGui.SmallButton($"W##w{i}") && !_busy && !_botRunning)
+                if (ImGui.SmallButton($"Go##w{i}") && !_busy && !_botRunning)
                 {
                     _currentIndex = i;
                     _ = WhisperCurrentAsync();
@@ -231,8 +231,8 @@ public partial class AutoHustler : BaseSettingsPlugin<AutoHustlerSettings>
         var (label, color) = listing.RunStatus switch
         {
             ListingRunStatus.Pending => ("pending", new Vector4(0.8f, 0.8f, 0.8f, 1)),
-            ListingRunStatus.Whispered => ("whispered", new Vector4(0.3f, 1f, 0.4f, 1)),
-            ListingRunStatus.WhisperFailed => ("failed", new Vector4(1f, 0.35f, 0.35f, 1)),
+            ListingRunStatus.Whispered => ("hideout", new Vector4(0.3f, 1f, 0.4f, 1)),
+            ListingRunStatus.WhisperFailed => ("travel failed", new Vector4(1f, 0.35f, 0.35f, 1)),
             ListingRunStatus.SkippedNoToken => ("no token", new Vector4(1f, 0.75f, 0.2f, 1)),
             ListingRunStatus.SkippedMiss => ("miss", new Vector4(1f, 0.6f, 0.2f, 1)),
             ListingRunStatus.Bought => ("bought", new Vector4(0.2f, 0.9f, 1f, 1)),
@@ -459,7 +459,7 @@ public partial class AutoHustler : BaseSettingsPlugin<AutoHustlerSettings>
         _busy = true;
         try
         {
-            _status = $"Whispering [{_currentIndex}] {listing.DisplayName}…";
+            _status = $"Travel to hideout [{_currentIndex}] {listing.DisplayName}…";
             Log("info", _status);
 
             var error = await _api.WhisperListingAsync(
@@ -473,14 +473,14 @@ public partial class AutoHustler : BaseSettingsPlugin<AutoHustlerSettings>
             {
                 listing.RunStatus = ListingRunStatus.WhisperFailed;
                 listing.LastError = error;
-                _status = $"Whisper failed [{_currentIndex}]: {error}";
+                _status = $"Travel to hideout failed [{_currentIndex}]: {error}";
                 Log("error", _status);
                 return false;
             }
 
             listing.RunStatus = ListingRunStatus.Whispered;
             _transport = _api.TransportDetail;
-            _status = $"OK — whispered {listing.SellerIgn} for '{listing.DisplayName}' ({listing.PriceText}). Travel to hideout; shop item will highlight.";
+            _status = $"OK — travel invite sent to {listing.SellerIgn} for '{listing.DisplayName}' ({listing.PriceText}). Arrive at hideout; shop item will highlight.";
             Log("ok", _status);
             return true;
         }

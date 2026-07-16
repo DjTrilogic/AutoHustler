@@ -15,7 +15,7 @@ public partial class AutoHustler
         var bot = Settings.Bot;
 
         ImGui.TextWrapped(
-            "Bot whispers from a cached fetch (≤10), then Ctrl+Clicks unique shop matches. " +
+            "Bot sends Travel to hideout from a cached fetch (≤10), then Ctrl+Clicks unique shop matches. " +
             "It does not re-fetch every item — only at start, when the list is exhausted, " +
             "or when the cache is older than Refetch after minutes. No P2P trade accept.");
 
@@ -69,7 +69,7 @@ public partial class AutoHustler
             bot.MinSecondsBetweenRefetches.Value = minGap;
 
         var stopWhisper = bot.StopOnWhisperFail.Value;
-        if (ImGui.Checkbox("Stop on whisper fail##ah_bot", ref stopWhisper))
+        if (ImGui.Checkbox("Stop on travel fail##ah_bot", ref stopWhisper))
             bot.StopOnWhisperFail.Value = stopWhisper;
 
         var stopAmb = bot.StopOnAmbiguous.Value;
@@ -86,8 +86,8 @@ public partial class AutoHustler
 
         if (ImGui.CollapsingHeader("Human timing (ms)##ah_bot_timing", ImGuiTreeNodeFlags.DefaultOpen))
         {
-            DrawRangePair("Pre-whisper", bot.PreWhisperDelayMin, bot.PreWhisperDelayMax);
-            DrawRangePair("Post-whisper settle", bot.PostWhisperDelayMin, bot.PostWhisperDelayMax);
+            DrawRangePair("Pre-travel", bot.PreWhisperDelayMin, bot.PreWhisperDelayMax);
+            DrawRangePair("Post-travel settle", bot.PostWhisperDelayMin, bot.PostWhisperDelayMax);
             DrawRangePair("Shop poll", bot.ShopPollMin, bot.ShopPollMax);
 
             var shopTimeout = bot.ShopOpenTimeoutMs.Value;
@@ -230,11 +230,11 @@ public partial class AutoHustler
                 searchFrom = next + 1;
 
                 var listing = Current;
-                _botPhase = $"pre-whisper [{next}] {listing?.DisplayName}";
+                _botPhase = $"pre-travel [{next}] {listing?.DisplayName}";
                 await HumanDelayAsync(bot.PreWhisperDelayMin.Value, bot.PreWhisperDelayMax.Value, ct)
                     .ConfigureAwait(true);
 
-                _botPhase = $"whispering [{next}]";
+                _botPhase = $"Travel to hideout [{next}]";
                 var whispered = await WhisperCurrentAsync().ConfigureAwait(true);
                 if (!whispered)
                 {
@@ -243,14 +243,14 @@ public partial class AutoHustler
 
                     if (bot.StopOnWhisperFail.Value)
                     {
-                        FinishBot($"Bot stopped: whisper failed [{next}].", warn: true);
+                        FinishBot($"Bot stopped: Travel to hideout failed [{next}].", warn: true);
                         return;
                     }
 
                     continue;
                 }
 
-                _botPhase = "post-whisper settle";
+                _botPhase = "post-travel settle";
                 await HumanDelayAsync(bot.PostWhisperDelayMin.Value, bot.PostWhisperDelayMax.Value, ct)
                     .ConfigureAwait(true);
 

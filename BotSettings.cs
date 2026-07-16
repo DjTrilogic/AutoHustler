@@ -16,13 +16,13 @@ public class BotSettings
     [Menu("Refetch when list exhausted", "If pending listings run out before target buys, fetch again")]
     public ToggleNode RefetchWhenExhausted { get; set; } = new(true);
 
-    [Menu("Refetch after minutes", "If the cached fetch is older than this, refresh before the next whisper (0 = never by age). Hideout tokens go stale ~5 min.")]
+    [Menu("Refetch after minutes", "If the cached fetch is older than this, refresh before the next travel (0 = never by age). Hideout tokens go stale ~5 min.")]
     public RangeNode<int> RefetchAfterMinutes { get; set; } = new(4, 0, 30);
 
     [Menu("Min seconds between refetches", "Hard floor so age/exhaust refetch cannot spam the trade API")]
     public RangeNode<int> MinSecondsBetweenRefetches { get; set; } = new(30, 5, 600);
 
-    [Menu("Stop on whisper fail")]
+    [Menu("Stop on travel fail", "Stop the bot if Travel to hideout fails")]
     public ToggleNode StopOnWhisperFail { get; set; } = new(true);
 
     [Menu("Stop on ambiguous match")]
@@ -39,16 +39,16 @@ public class BotSettings
 
     // --- Timing (ms), each action uses random between Min and Max ---
 
-    [Menu("Pre-whisper delay min (ms)", "Human pause before sending whisper")]
+    [Menu("Pre-travel delay min (ms)", "Human pause before Travel to hideout")]
     public RangeNode<int> PreWhisperDelayMin { get; set; } = new(400, 0, 10000);
 
-    [Menu("Pre-whisper delay max (ms)")]
+    [Menu("Pre-travel delay max (ms)")]
     public RangeNode<int> PreWhisperDelayMax { get; set; } = new(1200, 0, 15000);
 
-    [Menu("Post-whisper settle min (ms)", "Wait after whisper before looking for shop (teleport)")]
+    [Menu("Post-travel settle min (ms)", "Wait after travel invite before looking for shop")]
     public RangeNode<int> PostWhisperDelayMin { get; set; } = new(1500, 0, 20000);
 
-    [Menu("Post-whisper settle max (ms)")]
+    [Menu("Post-travel settle max (ms)")]
     public RangeNode<int> PostWhisperDelayMax { get; set; } = new(2800, 0, 30000);
 
     [Menu("Shop open timeout (ms)", "Give up waiting for PurchaseWindow")]

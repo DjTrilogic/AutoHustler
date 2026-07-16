@@ -20,19 +20,19 @@ public class AutoHustlerSettings : ISettings
     [Menu("Search JSON (optional)", "Only needed if URL recovery fails.")]
     public TextNode SearchJson { get; set; } = new("");
 
-    [Menu("Session Cookie (fallback)", "Used for direct mode / whisper Origin retry. Never logged.")]
+    [Menu("Session Cookie (fallback)", "Used for direct mode / travel Origin retry. Never logged.")]
     public TextNode SessionCookie { get; set; } = new("");
 
-    [Menu("Fetch count", "How many results to fetch (max 10). Reused for Whisper next.")]
+    [Menu("Fetch count", "How many results to fetch (max 10). Reused for Travel to hideout (next).")]
     public RangeNode<int> FetchCount { get; set; } = new(10, 1, 10);
 
-    [Menu("Start index", "First listing to whisper after a fresh fetch")]
+    [Menu("Start index", "First listing to travel to after a fresh fetch")]
     public RangeNode<int> ListingIndex { get; set; } = new(0, 0, 9);
 
-    [Menu("Fetch + whisper first", "Search/fetch then whisper the start-index listing")]
+    [Menu("Fetch + Travel to hideout", "Search/fetch then travel to the start-index listing hideout")]
     public HotkeyNodeV2 RunSearchHotkey { get; set; } = new(Keys.None);
 
-    [Menu("Whisper next (cached list)", "Whisper the next pending listing without re-fetching")]
+    [Menu("Travel to hideout (next)", "Travel to the next pending listing hideout without re-fetching")]
     public HotkeyNodeV2 WhisperNextHotkey { get; set; } = new(Keys.None);
 
     [Menu("Auto Ctrl+Click on unique match", "Once per matched item when shop/trade is open")]
