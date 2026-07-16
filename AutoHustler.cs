@@ -48,6 +48,7 @@ public partial class AutoHustler : BaseSettingsPlugin<AutoHustlerSettings>
         RegisterHotkey(Settings.WhisperNextHotkey);
         RegisterHotkey(Settings.CtrlClickHotkey);
         RegisterHotkey(Settings.Bot.ToggleHotkey);
+        EnsureTradePresetsMigrated();
         Log("info", "AutoHustler ready.");
         return true;
     }
@@ -65,6 +66,12 @@ public partial class AutoHustler : BaseSettingsPlugin<AutoHustlerSettings>
             if (ImGui.BeginTabItem("Control"))
             {
                 DrawControlTab();
+                ImGui.EndTabItem();
+            }
+
+            if (ImGui.BeginTabItem("Trades"))
+            {
+                DrawTradesTab();
                 ImGui.EndTabItem();
             }
 
@@ -100,11 +107,9 @@ public partial class AutoHustler : BaseSettingsPlugin<AutoHustlerSettings>
     {
         ImGui.TextWrapped(
             "Hideout shops use PurchaseWindow — items are highlighted there after travel. " +
-            "Fetch once, then Whisper next through the cached list until a whisper fails.");
+            "Pick a saved trade, Fetch once, then Whisper next through the cached list.");
 
-        var url = Settings.TradeUrl.Value ?? "";
-        if (ImGui.InputText("Trade URL##ah", ref url, 1024))
-            Settings.TradeUrl.Value = url;
+        DrawTradeSelector("control");
 
         if (ImGui.CollapsingHeader("Fallbacks (optional)##ah"))
         {

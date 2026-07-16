@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
 using ExileCore2.Shared.Attributes;
@@ -15,9 +16,6 @@ public class AutoHustlerSettings : ISettings
 
     [Menu("EE2 proxy port (0 = auto)", "Leave 0 to auto-detect. Set manually if auto-detect fails.")]
     public RangeNode<int> Ee2ProxyPort { get; set; } = new(0, 0, 65535);
-
-    [Menu("Trade URL", "Example: https://www.pathofexile.com/trade2/search/poe2/League/queryId")]
-    public TextNode TradeUrl { get; set; } = new("");
 
     [Menu("Search JSON (optional)", "Only needed if URL recovery fails.")]
     public TextNode SearchJson { get; set; } = new("");
@@ -58,4 +56,14 @@ public class AutoHustlerSettings : ISettings
     // Drawn only on the Bot tab (custom ImGui) — keep out of Settings.
     [IgnoreMenu]
     public BotSettings Bot { get; set; } = new();
+
+    // Active URL + named presets — managed on Trades / Control tabs.
+    [IgnoreMenu]
+    public TextNode TradeUrl { get; set; } = new("");
+
+    [IgnoreMenu]
+    public List<TradePreset> Trades { get; set; } = [];
+
+    [IgnoreMenu]
+    public int SelectedTradeIndex { get; set; } = -1;
 }
